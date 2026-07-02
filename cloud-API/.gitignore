@@ -1,0 +1,13 @@
+node_modules
+.env
+public/uploads/
+database.sqlite
+*.sqlite
+*.sqlite-journal
+logs
+*.log
+npm-debug.log*
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
