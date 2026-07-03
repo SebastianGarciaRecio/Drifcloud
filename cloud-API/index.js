@@ -63,7 +63,12 @@ async function startServer() {
         await sequelize.authenticate();
         console.log('✓ Base de datos conectada');
         
-        await sequelize.sync({ alter: true });
+        try {
+            await sequelize.sync({ alter: true });
+        } catch {
+            console.log('→ alter falló, usando sync básico');
+            await sequelize.sync();
+        }
         console.log('✓ Modelos sincronizados');
 
         await Folder.update({ papelera: 'No' }, { where: { papelera: { [Op.is]: null } } });
