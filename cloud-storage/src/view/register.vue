@@ -51,7 +51,7 @@ const handleSubmit = async () => {
             </form>
             <p v-if="userStore.error" class="error">{{ userStore.error }}</p>
             <p v-if="userStore.successMessage" class="success">
-                {{ userStore.successMessage }}
+               
             </p>
         </div>
     </div>
